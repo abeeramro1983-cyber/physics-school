@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالم الفيزياء</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef5fc;color:#17324d}
+header{background:linear-gradient(135deg,#102d55,#087f9c);color:white;padding:45px 15px;text-align:center}
+h1{font-size:38px}
+nav,footer{background:#102d55;color:white;text-align:center;padding:20px}
+nav a{color:white;margin:10px;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:white;border-radius:18px;padding:25px;text-align:center;border-top:5px solid #1688b5;box-shadow:0 5px 18px #17324d15}
+button,.btn{display:inline-block;background:#087f9c;color:white;border:0;border-radius:10px;padding:13px 20px;font-size:16px;cursor:pointer;text-decoration:none}
+details{background:white;padding:18px;margin:12px 0;border-radius:12px}
+summary{cursor:pointer;font-weight:bold}
+input[type=range]{width:100%}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:65px">⚛️</div>
+<h1>عالم الفيزياء</h1>
+<p>منصة تعليمية للمرحلة الإعدادية</p>
+<p>نتعلم • نكتشف • نجرب • نتميز</p>
+</header>
+<nav>
+<a href="#grades">الصفوف</a>
+<a href="#library">المكتبة</a>
+<a href="#lab">المختبر</a>
+</nav>
+<main>
+<h2 id="grades">اختر صفك الدراسي</h2>
+<div class="grid">
+<div class="card"><h1>📘</h1><h2>الصف السابع</h2><button onclick="showGrade(7)">ابدأ التعلم</button></div>
+<div class="card"><h1>🧲</h1><h2>الصف الثامن</h2><button onclick="showGrade(8)">ابدأ التعلم</button></div>
+<div class="card"><h1>⚡</h1><h2>الصف التاسع</h2><button onclick="showGrade(9)">ابدأ التعلم</button></div>
+</div>
+<section id="lessons" hidden>
+<h2 id="gradeTitle"></h2>
+<div id="topics"></div>
+</section>
+<h2 id="library">المكتبة التعليمية</h2>
+<div class="grid" id="resources"></div>
+<h2 id="lab">مختبر الفيزياء التفاعلي</h2>
+<div class="card">
+<h3>قانون نيوتن الثاني</h3>
+<p>القوة: <span id="fv">20</span> N</p>
+<input id="force" type="range" min="0" max="100" value="20" oninput="calc()">
+<p>الكتلة: <span id="mv">5</span> kg</p>
+<input id="mass" type="range" min="1" max="20" value="5" oninput="calc()">
+<p dir="ltr">a = F / m</p>
+<h2 id="answer">4 m/s²</h2>
+<a class="btn" href="https://phet.colorado.edu/ar/">المحاكاة العلمية</a>
+</div>
+</main>
+<footer>عالم الفيزياء | نتعلم الفيزياء بطريقة ممتعة</footer>
+<script>
+const grades={7:["القياسات","الكتلة والحجم","الكثافة","المادة","الحرارة"],8:["الحركة والسرعة","القوى","قوانين نيوتن","الاحتكاك","الضغط"],9:["الطاقة","الشغل والقدرة","حفظ الطاقة","الكهرباء","المغناطيسية"]};
+const sections=["📖 شرح المادة","📊 عروض تقديمية","🎬 فيديوهات تعليمية","🔬 محاكاة وتجارب","📚 أسئلة الكتاب وحلولها","📝 أوراق عمل","🎯 امتحانات تدريبية","🏆 امتحانات موفيت","💡 اختبارات تفاعلية"];
+function showGrade(g){
+document.getElementById("lessons").hidden=false;
+document.getElementById("gradeTitle").textContent="الصف "+({7:"السابع",8:"الثامن",9:"التاسع"}[g]);
+document.getElementById("topics").innerHTML=grades[g].map(t=>"<details><summary>"+t+"</summary>"+sections.map(s=>"<p>"+s+" — قيد الإعداد</p>").join("")+"</details>").join("");
+document.getElementById("lessons").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("resources").innerHTML=sections.map(s=>'<div class="card"><h3>'+s+'</h3><p>قيد الإعداد</p><a class="btn" href="#grades">اختر الصف</a></div>').join("");
+function calc(){
+let f=Number(document.getElementById("force").value);
+let m=Number(document.getElementById("mass").value);
+document.getElementById("fv").textContent=f;
+document.getElementById("mv").textContent=m;
+document.getElementById("answer").textContent=(f/m).toFixed(2)+" m/s²";
+}
+</script>
+</body>
+</html>
